@@ -1,11 +1,12 @@
 # Sanvalabs Playground
 
-A Laravel app that shows the Sanvalabs packages for Bangladesh working live: convert numbers and dates to Bangla, and validate Bangladeshi mobile numbers.
+A Laravel app that shows the Sanvalabs packages for Bangladesh working live: convert numbers and dates to Bangla, validate Bangladeshi mobile numbers, and give Eloquent models unique slugs.
 
 | Package | What it does | Links |
 |---|---|---|
 | [`sanvalabs/bangla-converter`](https://github.com/EMNayon/bangla-converter) | Numbers to Bangla digits and words, dates with Bangla month and day names | [Packagist](https://packagist.org/packages/sanvalabs/bangla-converter) |
 | [`sanvalabs/bd-phone-validator`](https://github.com/EMNayon/bd-phone-validator) | Validates BD mobile numbers, detects the operator, normalizes the format | [Packagist](https://packagist.org/packages/sanvalabs/bd-phone-validator) |
+| [`sanvalabs/eloquent-slug`](https://github.com/EMNayon/eloquent-slug) | Unique slugs for Eloquent models, with Bangla title support | [Packagist](https://packagist.org/packages/sanvalabs/eloquent-slug) |
 
 ## Pages
 
@@ -31,14 +32,30 @@ One card per package, with live examples and the install command.
 | `12345` | ✗ The mobile number must be a valid Bangladeshi mobile number. |
 | `8801912345678` with only Grameenphone allowed, in Bangla | ✗ মোবাইল নম্বর অবশ্যই Grameenphone নম্বর হতে হবে। |
 
+### Eloquent Slug: `/slug`
+- Create posts and watch the `HasSlug` trait give each one a unique slug.
+- Choose the separator (`-` or `_`), and whether Bangla titles are transliterated or kept in Bangla.
+- Set a custom slug by hand, or leave it empty to generate one.
+- Open a post at `/slug/{slug}`, found with `Post::findBySlug()`. Bangla slugs work in the URL too.
+- Change a post's title and choose whether the slug stays the same or is regenerated.
+
+| Title | Option | Slug |
+|---|---|---|
+| `Hello World` | | `hello-world` |
+| `Hello World` (again) | | `hello-world-2` |
+| `আমার সোনার বাংলা` | Transliterate | `amar-sonar-bangla` |
+| `আমার সোনার বাংলা` | Keep Bangla | `আমার-সোনার-বাংলা` |
+| `Laravel 13 is here!` | Custom slug `My Own Slug`, separator `_` | `my_own_slug` |
+
 The UI follows the system light or dark theme and works on mobile.
 
 ## Requirements
 
-- PHP 8.3 or newer
+- PHP 8.3 or newer, with the `pdo_sqlite` or `pdo_mysql` extension
 - Composer 2
+- SQLite (default) or MySQL, for the Eloquent Slug demo
 
-No database, Node.js or build step is needed.
+No Node.js or build step is needed.
 
 ## Getting started
 
@@ -63,14 +80,35 @@ php artisan key:generate
 ```
 
 ```bash
+php artisan migrate
+```
+
+When asked, let Laravel create the SQLite database file.
+
+```bash
 php artisan serve
 ```
 
 Open http://localhost:8000.
 
+### Using MySQL instead of SQLite
+
+Set the database in `.env` before running `php artisan migrate`:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=playground
+DB_USERNAME=your-username
+DB_PASSWORD=your-password
+```
+
+`php artisan migrate` offers to create the `playground` database if it does not exist.
+
 ## How the packages are used
 
-Both packages register themselves through Laravel package auto-discovery, so there is no provider or alias to add.
+All three packages register themselves through Laravel package auto-discovery, so there is no provider or alias to add.
 
 **Bangla Converter** in Blade ([`resources/views/bangla.blade.php`](resources/views/bangla.blade.php)):
 
@@ -94,22 +132,46 @@ BdPhone::operator($request->phone);       // Grameenphone
 BdPhone::international($request->phone);  // +8801712345678
 ```
 
+**Eloquent Slug** in a model ([`app/Models/Post.php`](app/Models/Post.php)):
+
+```php
+use Sanvalabs\EloquentSlug\HasSlug;
+
+class Post extends Model
+{
+    use HasSlug;
+
+    protected $fillable = ['title', 'slug'];
+}
+
+Post::create(['title' => 'Hello World']);   // slug: hello-world
+Post::findBySlug('hello-world');
+```
+
+The `posts` table needs a unique `slug` column ([migration](database/migrations/2026_12_06_102056_create_posts_table.php)).
+
 ## Project structure
 
 ```
-routes/web.php                      All routes: /, /bangla, /phone
+routes/web.php                      All routes: /, /bangla, /phone, /slug
+app/Models/Post.php                 Post model with the HasSlug trait
+database/migrations/
+└── ..._create_posts_table.php      posts table with title and slug
 resources/views/
 ├── layouts/app.blade.php           Shared layout: header, footer, styles
 ├── home.blade.php                  Home page
 ├── bangla.blade.php                Bangla Converter demo
-└── phone.blade.php                 Phone Validator demo
+├── phone.blade.php                 Phone Validator demo
+└── slug/
+    ├── index.blade.php             Create and list posts
+    └── show.blade.php              One post, change its title
 config/app.php                      Timezone set to Asia/Dhaka
 ```
 
 ## Notes
 
 - The timezone is `Asia/Dhaka`, so times show in Bangladesh time.
-- Sessions and cache use files (`SESSION_DRIVER=file`, `CACHE_STORE=file`), which is why no database is needed.
+- Sessions and cache use files (`SESSION_DRIVER=file`, `CACHE_STORE=file`). Only the Eloquent Slug demo uses the database.
 
 ## License
 

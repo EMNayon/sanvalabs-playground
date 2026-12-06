@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Route;
@@ -64,4 +65,48 @@ Route::post('/phone', function (Request $request) {
         'operator' => BdPhone::operator($request->phone),
         'international' => BdPhone::international($request->phone),
     ]);
+});
+
+// Slug options from the form apply only to that one request.
+$slugOptions = function (Request $request): void {
+    config([
+        'eloquent-slug.separator' => $request->input('separator') === '_' ? '_' : '-',
+        'eloquent-slug.keep_unicode' => $request->boolean('keep_unicode'),
+        'eloquent-slug.regenerate_on_update' => $request->boolean('regenerate_on_update'),
+    ]);
+};
+
+Route::get('/slug', function () {
+    return view('slug.index', ['posts' => Post::latest('id')->get()]);
+});
+
+Route::post('/slug', function (Request $request) use ($slugOptions) {
+    $request->validate(['title' => ['required', 'string', 'max:200'], 'slug' => ['nullable', 'string', 'max:200']]);
+    $slugOptions($request);
+
+    $post = Post::create($request->only('title', 'slug'));
+
+    return back()->withInput($request->except('title', 'slug'))->with('created', $post->id);
+});
+
+Route::delete('/slug', function () {
+    Post::query()->delete();
+
+    return back();
+});
+
+Route::get('/slug/{slug}', function (string $slug) {
+    $post = Post::findBySlug($slug) ?? abort(404);
+
+    return view('slug.show', ['post' => $post]);
+});
+
+Route::put('/slug/{slug}', function (Request $request, string $slug) use ($slugOptions) {
+    $request->validate(['title' => ['required', 'string', 'max:200']]);
+    $post = Post::findBySlug($slug) ?? abort(404);
+
+    $slugOptions($request);
+    $post->update(['title' => $request->title]);
+
+    return redirect('/slug/'.rawurlencode($post->slug))->with('updated', $slug);
 });

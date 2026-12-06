@@ -56,7 +56,7 @@
         code, .mono { font-family: var(--mono); font-size: .9em; }
         .bn { font-family: var(--font-bn); }
 
-        .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
 
         /* Header */
         .site-header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
@@ -84,8 +84,11 @@
         .card h2 { margin: 0 0 4px; font-size: 1.15rem; }
         .card .lead { margin: 0 0 18px; color: var(--muted); font-size: .95rem; }
         .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-        .grid-2 > .card { margin-top: 0; display: flex; flex-direction: column; }
-        .grid-2 > .card > .push-bottom { margin-top: auto; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
+        :is(.grid-2, .grid-3) > .card { margin-top: 0; display: flex; flex-direction: column; }
+        :is(.grid-2, .grid-3) > .card > .push-bottom { margin-top: auto; }
+        .grid-2 + .card { margin-top: 20px; }
         @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
 
         /* Forms */
@@ -140,11 +143,19 @@
         tr:last-child td { border-bottom: 0; }
         .table-wrap { overflow-x: auto; }
 
-        .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .85rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
+        .badge { display: inline-block; white-space: nowrap; padding: 2px 10px; border-radius: 999px; font-size: .85rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
 
         .alert { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 12px; font-weight: 600; margin-bottom: 20px; }
         .alert-success { background: var(--success-soft); color: var(--success); }
         .alert-error { background: var(--error-soft); color: var(--error); }
+
+        .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+        .empty { color: var(--muted); text-align: center; padding: 24px 0; margin: 0; }
+        tr.highlight td { background: var(--accent-soft); }
+
+        .code { background: #0b1120; color: #e5e9f0; font-family: var(--mono); font-size: .85rem; line-height: 1.6; padding: 14px 16px; border-radius: 10px; overflow-x: auto; margin: 0; }
+        .code .c { color: #8b97ab; }
+        .code .k { color: #5eead4; }
 
         .terminal { background: #0b1120; color: #e5e9f0; font-family: var(--mono); font-size: .85rem; padding: 10px 14px; border-radius: 10px; overflow-wrap: anywhere; }
         .terminal::before { content: '$ '; color: #5eead4; }
@@ -165,6 +176,7 @@
                 <a href="/" @class(['active' => request()->is('/')])>Home</a>
                 <a href="/bangla" @class(['active' => request()->is('bangla')])>Bangla Converter</a>
                 <a href="/phone" @class(['active' => request()->is('phone')])>Phone Validator</a>
+                <a href="/slug" @class(['active' => request()->is('slug', 'slug/*')])>Eloquent Slug</a>
             </nav>
         </div>
     </header>
@@ -181,6 +193,7 @@
             <nav>
                 <a href="https://github.com/EMNayon/bangla-converter">bangla-converter</a>
                 <a href="https://github.com/EMNayon/bd-phone-validator">bd-phone-validator</a>
+                <a href="https://github.com/EMNayon/eloquent-slug">eloquent-slug</a>
                 <a href="https://packagist.org/packages/sanvalabs/">Packagist</a>
             </nav>
         </div>

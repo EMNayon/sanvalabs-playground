@@ -5,10 +5,10 @@
 @section('content')
     <div class="page-head">
         <h1>Laravel packages for Bangladesh</h1>
-        <p>Try both Sanvalabs packages live. Every result on these pages is produced by the packages themselves.</p>
+        <p>Try the Sanvalabs packages live. Every result on these pages is produced by the packages themselves.</p>
     </div>
 
-    <div class="grid-2">
+    <div class="grid-3">
         <section class="card">
             <span class="pill">sanvalabs/bangla-converter</span>
             <h2>Bangla Converter</h2>
@@ -43,6 +43,24 @@
 
             <p class="terminal push-bottom" style="margin-bottom: 16px">composer require sanvalabs/bd-phone-validator</p>
             <a href="/phone" class="btn btn-block">Open Phone Validator →</a>
+        </section>
+
+        <section class="card">
+            <span class="pill">sanvalabs/eloquent-slug</span>
+            <h2>Eloquent Slug</h2>
+            <p class="lead">Unique slugs for Eloquent models, made automatically when a model is saved.</p>
+
+            <dl class="kv" style="margin-bottom: 20px">
+                <dt>Hello World</dt>
+                <dd class="mono">hello-world</dd>
+                <dt>Again</dt>
+                <dd class="mono">hello-world-2</dd>
+                <dt class="bn">আমার সোনার বাংলা</dt>
+                <dd class="mono">{{ Str::slug('আমার সোনার বাংলা') }}</dd>
+            </dl>
+
+            <p class="terminal push-bottom" style="margin-bottom: 16px">composer require sanvalabs/eloquent-slug</p>
+            <a href="/slug" class="btn btn-block">Open Eloquent Slug →</a>
         </section>
     </div>
 @endsection
