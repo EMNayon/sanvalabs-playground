@@ -8,7 +8,7 @@
         <p>Try the Sanvalabs packages live. Every result on these pages is produced by the packages themselves.</p>
     </div>
 
-    <div class="grid-3">
+    <div class="grid-2">
         <section class="card">
             <span class="pill">sanvalabs/bangla-converter</span>
             <h2>Bangla Converter</h2>
@@ -61,6 +61,22 @@
 
             <p class="terminal push-bottom" style="margin-bottom: 16px">composer require sanvalabs/eloquent-slug</p>
             <a href="/slug" class="btn btn-block">Open Eloquent Slug →</a>
+        </section>
+
+        <section class="card">
+            <span class="pill">sanvalabs/api-response</span>
+            <h2>API Response</h2>
+            <p class="lead">One JSON shape for every API answer: success, pagination, validation errors and exceptions.</p>
+
+            <pre class="code" style="margin-bottom: 20px">{
+  <span class="k">"success"</span>: true,
+  <span class="k">"message"</span>: "Posts loaded",
+  <span class="k">"data"</span>: [ ... ],
+  <span class="k">"meta"</span>: { "total": 12 }
+}</pre>
+
+            <p class="terminal push-bottom" style="margin-bottom: 16px">composer require sanvalabs/api-response</p>
+            <a href="/api-demo" class="btn btn-block">Open API Response →</a>
         </section>
     </div>
 @endsection

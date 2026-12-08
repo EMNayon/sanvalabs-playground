@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0e607a3697b31743fed088d0ff8a423d",
+    "content-hash": "22e32aae0349d2dd4bd805f117aab784",
     "packages": [
         {
             "name": "brick/math",
@@ -3270,6 +3270,66 @@
                 "source": "https://github.com/ramsey/uuid/tree/4.9.4"
             },
             "time": "2026-09-16T11:39:30+00:00"
+        },
+        {
+            "name": "sanvalabs/api-response",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/EMNayon/api-response.git",
+                "reference": "ab4c41d95286fec008549c7ccea523df3fb319a2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/EMNayon/api-response/zipball/ab4c41d95286fec008549c7ccea523df3fb319a2",
+                "reference": "ab4c41d95286fec008549c7ccea523df3fb319a2",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/http": "^11.0|^12.0|^13.0",
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "phpunit/phpunit": "^11.0|^12.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Sanvalabs\\ApiResponse\\ApiResponseServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Sanvalabs\\ApiResponse\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Sanvalabs",
+                    "email": "emnayonpu@gmail.com"
+                }
+            ],
+            "description": "Consistent JSON responses for Laravel APIs, including validation errors and exceptions.",
+            "keywords": [
+                "api",
+                "json",
+                "laravel",
+                "response",
+                "rest"
+            ],
+            "support": {
+                "issues": "https://github.com/EMNayon/api-response/issues",
+                "source": "https://github.com/EMNayon/api-response/tree/v1.0.0"
+            },
+            "time": "2026-12-08T03:45:28+00:00"
         },
         {
             "name": "sanvalabs/bangla-converter",

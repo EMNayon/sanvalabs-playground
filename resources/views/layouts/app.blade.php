@@ -178,6 +178,7 @@
                 <a href="/bangla" @class(['active' => request()->is('bangla')])>Bangla Converter</a>
                 <a href="/phone" @class(['active' => request()->is('phone')])>Phone Validator</a>
                 <a href="/slug" @class(['active' => request()->is('slug', 'slug/*')])>Eloquent Slug</a>
+                <a href="/api-demo" @class(['active' => request()->is('api-demo')])>API Response</a>
             </nav>
         </div>
     </header>
@@ -195,6 +196,7 @@
                 <a href="https://github.com/EMNayon/bangla-converter">bangla-converter</a>
                 <a href="https://github.com/EMNayon/bd-phone-validator">bd-phone-validator</a>
                 <a href="https://github.com/EMNayon/eloquent-slug">eloquent-slug</a>
+                <a href="https://github.com/EMNayon/api-response">api-response</a>
                 <a href="https://packagist.org/packages/sanvalabs/">Packagist</a>
             </nav>
         </div>

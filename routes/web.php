@@ -10,6 +10,8 @@ use Sanvalabs\BdPhone\Rules\ValidBdPhone;
 
 Route::view('/', 'home');
 
+Route::view('/api-demo', 'api');
+
 Route::get('/bangla', function (Request $request) {
     $number = trim((string) $request->query('number', '1250000'));
     $english = BanglaNumber::toEnglish($number);

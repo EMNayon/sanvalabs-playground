@@ -1,12 +1,13 @@
 # Sanvalabs Playground
 
-A Laravel app that shows the Sanvalabs packages for Bangladesh working live: convert numbers and dates to Bangla, validate Bangladeshi mobile numbers, and give Eloquent models unique slugs.
+A Laravel app that shows the Sanvalabs packages for Bangladesh working live: convert numbers and dates to Bangla, validate Bangladeshi mobile numbers, give Eloquent models unique slugs, and return every API response in one JSON format.
 
 | Package | What it does | Links |
 |---|---|---|
 | [`sanvalabs/bangla-converter`](https://github.com/EMNayon/bangla-converter) | Numbers to Bangla digits and words, dates with Bangla month and day names | [Packagist](https://packagist.org/packages/sanvalabs/bangla-converter) |
 | [`sanvalabs/bd-phone-validator`](https://github.com/EMNayon/bd-phone-validator) | Validates BD mobile numbers, detects the operator, normalizes the format | [Packagist](https://packagist.org/packages/sanvalabs/bd-phone-validator) |
 | [`sanvalabs/eloquent-slug`](https://github.com/EMNayon/eloquent-slug) | Unique slugs for Eloquent models, with Bangla title support | [Packagist](https://packagist.org/packages/sanvalabs/eloquent-slug) |
+| [`sanvalabs/api-response`](https://github.com/EMNayon/api-response) | One JSON format for API success, pagination, validation errors and exceptions | [Packagist](https://packagist.org/packages/sanvalabs/api-response) |
 
 ## Pages
 
@@ -47,13 +48,28 @@ One card per package, with live examples and the install command.
 | `আমার সোনার বাংলা` | Keep Bangla | `আমার-সোনার-বাংলা` |
 | `Laravel 13 is here!` | Custom slug `My Own Slug`, separator `_` | `my_own_slug` |
 
+### API Response: `/api-demo`
+- Send requests to the app's real API endpoints and see the status code and JSON response.
+- Successes come from `$this->success()`, `$this->created()` and the `response()->success()` macro.
+- Errors thrown by Laravel itself are formatted by the package, with no extra code in the routes.
+
+| Request | Status | Response |
+|---|---|---|
+| `GET /api/posts?page=1` | 200 | Posts in `data`, page details in `meta` |
+| `POST /api/posts` | 201 | The new post with its slug |
+| `POST /api/posts` with an empty title | 422 | `message` plus every error under `errors` |
+| `GET /api/posts/99999` | 404 | `Resource not found.` (from `findOrFail()`) |
+| `GET /api/me` | 401 | `Unauthenticated.` |
+| `GET /api/admin` | 403 | `Admins only.` |
+| `GET /api/crash` | 500 | Real message only while `APP_DEBUG=true`, otherwise `Server Error` |
+
 The UI follows the system light or dark theme and works on mobile.
 
 ## Requirements
 
 - PHP 8.3 or newer, with the `pdo_sqlite` or `pdo_mysql` extension
 - Composer 2
-- SQLite (default) or MySQL, for the Eloquent Slug demo
+- SQLite (default) or MySQL, for the Eloquent Slug and API Response demos
 
 No Node.js or build step is needed.
 
@@ -108,7 +124,7 @@ DB_PASSWORD=your-password
 
 ## How the packages are used
 
-All three packages register themselves through Laravel package auto-discovery, so there is no provider or alias to add.
+All four packages register themselves through Laravel package auto-discovery, so there is no provider or alias to add.
 
 **Bangla Converter** in Blade ([`resources/views/bangla.blade.php`](resources/views/bangla.blade.php)):
 
@@ -150,10 +166,37 @@ Post::findBySlug('hello-world');
 
 The `posts` table needs a unique `slug` column ([migration](database/migrations/2026_12_06_102056_create_posts_table.php)).
 
+**API Response** in an API controller ([`app/Http/Controllers/Api/PostController.php`](app/Http/Controllers/Api/PostController.php)):
+
+```php
+use Sanvalabs\ApiResponse\Concerns\ApiResponse;
+
+class PostController extends Controller
+{
+    use ApiResponse;
+
+    public function index()
+    {
+        return $this->success(Post::latest('id')->paginate(3), 'Posts loaded');
+    }
+
+    public function show(int $id)
+    {
+        return $this->success(Post::findOrFail($id));   // 404 in the same format if missing
+    }
+}
+```
+
+API routes live in [`routes/api.php`](routes/api.php), registered with `api:` in [`bootstrap/app.php`](bootstrap/app.php), so every URL there starts with `/api`.
+
 ## Project structure
 
 ```
-routes/web.php                      All routes: /, /bangla, /phone, /slug
+routes/web.php                      Pages: /, /bangla, /phone, /slug, /api-demo
+routes/api.php                      API endpoints under /api
+bootstrap/app.php                   Registers routes/api.php
+app/Http/Controllers/Api/
+└── PostController.php              API controller with the ApiResponse trait
 app/Models/Post.php                 Post model with the HasSlug trait
 database/migrations/
 └── ..._create_posts_table.php      posts table with title and slug
@@ -162,6 +205,7 @@ resources/views/
 ├── home.blade.php                  Home page
 ├── bangla.blade.php                Bangla Converter demo
 ├── phone.blade.php                 Phone Validator demo
+├── api.blade.php                   API Response demo
 └── slug/
     ├── index.blade.php             Create and list posts
     └── show.blade.php              One post, change its title
@@ -171,7 +215,7 @@ config/app.php                      Timezone set to Asia/Dhaka
 ## Notes
 
 - The timezone is `Asia/Dhaka`, so times show in Bangladesh time.
-- Sessions and cache use files (`SESSION_DRIVER=file`, `CACHE_STORE=file`). Only the Eloquent Slug demo uses the database.
+- Sessions and cache use files (`SESSION_DRIVER=file`, `CACHE_STORE=file`). Only the Eloquent Slug and API Response demos use the database.
 
 ## License
 

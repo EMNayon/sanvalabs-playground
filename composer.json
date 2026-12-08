@@ -9,6 +9,7 @@
         "php": "^8.3",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
+        "sanvalabs/api-response": "^1.0",
         "sanvalabs/bangla-converter": "^1.0",
         "sanvalabs/bd-phone-validator": "^1.0",
         "sanvalabs/eloquent-slug": "^1.0"
