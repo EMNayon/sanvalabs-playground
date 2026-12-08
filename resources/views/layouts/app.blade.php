@@ -50,7 +50,7 @@
         }
 
         * { box-sizing: border-box; }
-        body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+        body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; -webkit-font-smoothing: antialiased; }
         a { color: var(--accent); text-decoration: none; }
         a:hover { color: var(--accent-hover); }
         code, .mono { font-family: var(--mono); font-size: .9em; }
@@ -73,7 +73,7 @@
         .nav a.active { color: var(--accent); background: var(--accent-soft); }
 
         /* Page */
-        main { padding: 40px 0 56px; }
+        main { flex: 1; padding: 40px 0 56px; }
         .page-head { margin-bottom: 28px; }
         .page-head h1 { margin: 0 0 6px; font-size: 1.9rem; letter-spacing: -.02em; }
         .page-head p { margin: 0; color: var(--muted); }
@@ -166,6 +166,7 @@
         .site-footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
         .site-footer a { color: var(--muted); }
         .site-footer a:hover { color: var(--accent); }
+        .site-footer .brand-link { color: var(--text); font-weight: 600; }
     </style>
 </head>
 <body>
@@ -189,7 +190,7 @@
 
     <footer class="site-footer">
         <div class="container">
-            <span>Demo of Sanvalabs Laravel packages</span>
+            <span>Demo of <a href="https://sanvalabs.com/" class="brand-link" target="_blank" rel="noopener">Sanvalabs</a> Laravel packages</span>
             <nav>
                 <a href="https://github.com/EMNayon/bangla-converter">bangla-converter</a>
                 <a href="https://github.com/EMNayon/bd-phone-validator">bd-phone-validator</a>
