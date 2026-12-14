@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "22e32aae0349d2dd4bd805f117aab784",
+    "content-hash": "7b457d6d9bf5e7399e31253855f6a42d",
     "packages": [
         {
             "name": "brick/math",
@@ -3397,6 +3397,70 @@
                 "source": "https://github.com/EMNayon/bangla-converter/tree/v1.0.0"
             },
             "time": "2026-11-10T10:03:43+00:00"
+        },
+        {
+            "name": "sanvalabs/bd-locations",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/EMNayon/bd-locations.git",
+                "reference": "dec0c7d489111fd18eb8dea849fad55a345f9c9a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/EMNayon/bd-locations/zipball/dec0c7d489111fd18eb8dea849fad55a345f9c9a",
+                "reference": "dec0c7d489111fd18eb8dea849fad55a345f9c9a",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/console": "^11.0|^12.0|^13.0",
+                "illuminate/database": "^11.0|^12.0|^13.0",
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "phpunit/phpunit": "^11.0|^12.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Sanvalabs\\BdLocations\\BdLocationsServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Sanvalabs\\BdLocations\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Sanvalabs",
+                    "email": "emnayonpu@gmail.com"
+                }
+            ],
+            "description": "Bangladesh divisions, districts and upazilas for Laravel, with Bangla names, Eloquent models and dropdown API routes.",
+            "keywords": [
+                "Bangla",
+                "address",
+                "bangladesh",
+                "district",
+                "division",
+                "laravel",
+                "location",
+                "upazila"
+            ],
+            "support": {
+                "issues": "https://github.com/EMNayon/bd-locations/issues",
+                "source": "https://github.com/EMNayon/bd-locations/tree/v1.0.0"
+            },
+            "time": "2026-12-14T13:08:24+00:00"
         },
         {
             "name": "sanvalabs/bd-phone-validator",

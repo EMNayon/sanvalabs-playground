@@ -89,6 +89,7 @@
         :is(.grid-2, .grid-3) > .card { margin-top: 0; display: flex; flex-direction: column; }
         :is(.grid-2, .grid-3) > .card > .push-bottom { margin-top: auto; }
         .grid-2 + .card { margin-top: 20px; }
+        .grid-2 > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
         @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
 
         /* Forms */
@@ -179,6 +180,7 @@
                 <a href="/phone" @class(['active' => request()->is('phone')])>Phone Validator</a>
                 <a href="/slug" @class(['active' => request()->is('slug', 'slug/*')])>Eloquent Slug</a>
                 <a href="/api-demo" @class(['active' => request()->is('api-demo')])>API Response</a>
+                <a href="/locations" @class(['active' => request()->is('locations')])>BD Locations</a>
             </nav>
         </div>
     </header>
@@ -197,6 +199,7 @@
                 <a href="https://github.com/EMNayon/bd-phone-validator">bd-phone-validator</a>
                 <a href="https://github.com/EMNayon/eloquent-slug">eloquent-slug</a>
                 <a href="https://github.com/EMNayon/api-response">api-response</a>
+                <a href="https://github.com/EMNayon/bd-locations">bd-locations</a>
                 <a href="https://packagist.org/packages/sanvalabs/">Packagist</a>
             </nav>
         </div>

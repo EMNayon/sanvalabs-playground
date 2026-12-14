@@ -11,6 +11,7 @@
         "laravel/tinker": "^3.0",
         "sanvalabs/api-response": "^1.0",
         "sanvalabs/bangla-converter": "^1.0",
+        "sanvalabs/bd-locations": "^1.0",
         "sanvalabs/bd-phone-validator": "^1.0",
         "sanvalabs/eloquent-slug": "^1.0"
     },

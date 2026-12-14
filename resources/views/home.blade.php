@@ -78,5 +78,23 @@
             <p class="terminal push-bottom" style="margin-bottom: 16px">composer require sanvalabs/api-response</p>
             <a href="/api-demo" class="btn btn-block">Open API Response →</a>
         </section>
+
+        <section class="card">
+            <span class="pill">sanvalabs/bd-locations</span>
+            <h2>BD Locations</h2>
+            <p class="lead">Every division, district and upazila of Bangladesh, with Bangla names, Eloquent models and dropdown routes.</p>
+
+            <dl class="kv" style="margin-bottom: 20px">
+                <dt>Divisions</dt>
+                <dd>{{ \Sanvalabs\BdLocations\Models\Division::count() }}</dd>
+                <dt>Districts</dt>
+                <dd>{{ \Sanvalabs\BdLocations\Models\District::count() }}</dd>
+                <dt>Upazilas</dt>
+                <dd>{{ \Sanvalabs\BdLocations\Models\Upazila::count() }}</dd>
+            </dl>
+
+            <p class="terminal push-bottom" style="margin-bottom: 16px">composer require sanvalabs/bd-locations</p>
+            <a href="/locations" class="btn btn-block">Open BD Locations →</a>
+        </section>
     </div>
 @endsection

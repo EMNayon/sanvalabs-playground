@@ -1,6 +1,6 @@
 # Sanvalabs Playground
 
-A Laravel app that shows the Sanvalabs packages for Bangladesh working live: convert numbers and dates to Bangla, validate Bangladeshi mobile numbers, give Eloquent models unique slugs, and return every API response in one JSON format.
+A Laravel app that shows the Sanvalabs packages for Bangladesh working live: convert numbers and dates to Bangla, validate Bangladeshi mobile numbers, give Eloquent models unique slugs, return every API response in one JSON format, and pick any division, district or upazila.
 
 | Package | What it does | Links |
 |---|---|---|
@@ -8,6 +8,7 @@ A Laravel app that shows the Sanvalabs packages for Bangladesh working live: con
 | [`sanvalabs/bd-phone-validator`](https://github.com/EMNayon/bd-phone-validator) | Validates BD mobile numbers, detects the operator, normalizes the format | [Packagist](https://packagist.org/packages/sanvalabs/bd-phone-validator) |
 | [`sanvalabs/eloquent-slug`](https://github.com/EMNayon/eloquent-slug) | Unique slugs for Eloquent models, with Bangla title support | [Packagist](https://packagist.org/packages/sanvalabs/eloquent-slug) |
 | [`sanvalabs/api-response`](https://github.com/EMNayon/api-response) | One JSON format for API success, pagination, validation errors and exceptions | [Packagist](https://packagist.org/packages/sanvalabs/api-response) |
+| [`sanvalabs/bd-locations`](https://github.com/EMNayon/bd-locations) | All divisions, districts and upazilas with Bangla names, models and dropdown routes | [Packagist](https://packagist.org/packages/sanvalabs/bd-locations) |
 
 ## Pages
 
@@ -63,13 +64,24 @@ One card per package, with live examples and the install command.
 | `GET /api/admin` | 403 | `Admins only.` |
 | `GET /api/crash` | 500 | Real message only while `APP_DEBUG=true`, otherwise `Server Error` |
 
+### BD Locations: `/locations`
+- **Dependent dropdown:** choose a division, then a district, then an upazila. The lists come from the package's JSON routes, and the page shows each API call it makes.
+- Switch the dropdowns between English and Bangla names without losing the selection.
+- See the full address, BBS codes and a map link for the chosen upazila.
+- **Search** upazilas in English or Bangla, with their district and division from the relationships.
+- A table of all divisions with their district and upazila counts, from `withCount()` and `hasManyThrough`.
+
+| Division | District | Upazilas |
+|---|---|---|
+| Dhaka (ঢাকা) | Dhaka (ঢাকা) | Dhamrai, Dohar, Keraniganj, Nawabganj, Savar |
+
 The UI follows the system light or dark theme and works on mobile.
 
 ## Requirements
 
 - PHP 8.3 or newer, with the `pdo_sqlite` or `pdo_mysql` extension
 - Composer 2
-- SQLite (default) or MySQL, for the Eloquent Slug and API Response demos
+- SQLite (default) or MySQL, for the Eloquent Slug, API Response and BD Locations demos
 
 No Node.js or build step is needed.
 
@@ -102,6 +114,12 @@ php artisan migrate
 When asked, let Laravel create the SQLite database file.
 
 ```bash
+php artisan bd-locations:seed
+```
+
+This loads the 8 divisions, 64 districts and 495 upazilas. The migration for their tables is already in `database/migrations`.
+
+```bash
 php artisan serve
 ```
 
@@ -124,7 +142,7 @@ DB_PASSWORD=your-password
 
 ## How the packages are used
 
-All four packages register themselves through Laravel package auto-discovery, so there is no provider or alias to add.
+All five packages register themselves through Laravel package auto-discovery, so there is no provider or alias to add.
 
 **Bangla Converter** in Blade ([`resources/views/bangla.blade.php`](resources/views/bangla.blade.php)):
 
@@ -189,33 +207,55 @@ class PostController extends Controller
 
 API routes live in [`routes/api.php`](routes/api.php), registered with `api:` in [`bootstrap/app.php`](bootstrap/app.php), so every URL there starts with `/api`.
 
+**BD Locations** with its models ([`routes/web.php`](routes/web.php)) and dropdown routes ([`config/bd-locations.php`](config/bd-locations.php)):
+
+```php
+use Sanvalabs\BdLocations\Models\Division;
+use Sanvalabs\BdLocations\Models\Upazila;
+
+Division::withCount(['districts', 'upazilas'])->get();
+Upazila::with('district.division')->where('name_bn', 'like', '%সাভার%')->get();
+```
+
+```php
+// config/bd-locations.php
+'routes' => [
+    'enabled' => true,   // GET /bd-locations/divisions, /divisions/{id}/districts, /districts/{id}/upazilas
+],
+```
+
+The tables were created with `php artisan bd-locations:install`, which published the migration, migrated and loaded the data.
+
 ## Project structure
 
 ```
-routes/web.php                      Pages: /, /bangla, /phone, /slug, /api-demo
+routes/web.php                      Pages: /, /bangla, /phone, /slug, /api-demo, /locations
 routes/api.php                      API endpoints under /api
 bootstrap/app.php                   Registers routes/api.php
 app/Http/Controllers/Api/
 └── PostController.php              API controller with the ApiResponse trait
 app/Models/Post.php                 Post model with the HasSlug trait
 database/migrations/
-└── ..._create_posts_table.php      posts table with title and slug
+├── ..._create_posts_table.php      posts table with title and slug
+└── ..._create_bd_locations_tables.php   Published by bd-locations:install
 resources/views/
 ├── layouts/app.blade.php           Shared layout: header, footer, styles
 ├── home.blade.php                  Home page
 ├── bangla.blade.php                Bangla Converter demo
 ├── phone.blade.php                 Phone Validator demo
 ├── api.blade.php                   API Response demo
+├── locations.blade.php             BD Locations demo
 └── slug/
     ├── index.blade.php             Create and list posts
     └── show.blade.php              One post, change its title
+config/bd-locations.php             Dropdown routes turned on
 config/app.php                      Timezone set to Asia/Dhaka
 ```
 
 ## Notes
 
 - The timezone is `Asia/Dhaka`, so times show in Bangladesh time.
-- Sessions and cache use files (`SESSION_DRIVER=file`, `CACHE_STORE=file`). Only the Eloquent Slug and API Response demos use the database.
+- Sessions and cache use files (`SESSION_DRIVER=file`, `CACHE_STORE=file`). Only the Eloquent Slug, API Response and BD Locations demos use the database.
 
 ## License
 

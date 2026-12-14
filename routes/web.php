@@ -5,12 +5,39 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Route;
 use Sanvalabs\BanglaConverter\Facades\BanglaNumber;
+use Sanvalabs\BdLocations\Models\Division;
+use Sanvalabs\BdLocations\Models\Upazila;
 use Sanvalabs\BdPhone\Facades\BdPhone;
 use Sanvalabs\BdPhone\Rules\ValidBdPhone;
 
 Route::view('/', 'home');
 
 Route::view('/api-demo', 'api');
+
+Route::get('/locations', function (Request $request) {
+    $search = trim((string) $request->query('q'));
+
+    return view('locations', [
+        'divisions' => Division::withCount(['districts', 'upazilas'])->orderBy('name')->get(),
+        'search' => $search,
+        'results' => $search === '' ? collect() : Upazila::with('district.division')
+            ->where(fn ($query) => $query->where('name', 'like', "%{$search}%")->orWhere('name_bn', 'like', "%{$search}%"))
+            ->orderBy('name')
+            ->limit(25)
+            ->get(),
+    ]);
+});
+
+// Full details of one upazila for the dropdown result card.
+Route::get('/locations/upazilas/{upazila}', function (int $upazila) {
+    $upazila = Upazila::with('district.division')->findOrFail($upazila);
+
+    return response()->json([
+        'upazila' => $upazila->only('name', 'name_bn', 'bbs_code', 'lat', 'lon'),
+        'district' => $upazila->district->only('name', 'name_bn', 'bbs_code'),
+        'division' => $upazila->district->division->only('name', 'name_bn', 'bbs_code'),
+    ]);
+})->whereNumber('upazila');
 
 Route::get('/bangla', function (Request $request) {
     $number = trim((string) $request->query('number', '1250000'));
