@@ -249,8 +249,28 @@ resources/views/
     ├── index.blade.php             Create and list posts
     └── show.blade.php              One post, change its title
 config/bd-locations.php             Dropdown routes turned on
+config/playground.php               Package list for the header menu and footer
 config/app.php                      Timezone set to Asia/Dhaka
 ```
+
+## Adding a new package
+
+1. `composer require sanvalabs/{name}`
+2. Add a route and a view for its demo page, using `@extends('layouts.app')`
+3. Add one entry to [`config/playground.php`](config/playground.php):
+
+```php
+[
+    'name' => 'eloquent-image',      // repository and Composer name
+    'title' => 'Eloquent Image',     // shown in the menu
+    'summary' => 'Image uploads for models',
+    'path' => 'image',               // demo page URL
+],
+```
+
+The header's Packages menu and the footer links update by themselves.
+
+4. Add a card for it on the home page ([`resources/views/home.blade.php`](resources/views/home.blade.php)) and a section in this README.
 
 ## Notes
 

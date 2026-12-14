@@ -63,14 +63,41 @@
         .site-header .container { display: flex; align-items: center; gap: 24px; height: 60px; }
         .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); white-space: nowrap; }
         .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: var(--font-bn); font-size: 1rem; }
-        .nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+        .nav { display: flex; align-items: center; gap: 4px; flex: 1; }
         @media (max-width: 480px) {
             .site-header .container { gap: 12px; }
             .brand-name { display: none; }
         }
-        .nav a { padding: 6px 12px; border-radius: 8px; color: var(--muted); font-weight: 500; font-size: .95rem; white-space: nowrap; }
-        .nav a:hover { color: var(--text); background: var(--surface-2); }
-        .nav a.active { color: var(--accent); background: var(--accent-soft); }
+        .nav-link {
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+            color: var(--muted); font-weight: 500; font-size: .95rem; white-space: nowrap; cursor: pointer; list-style: none;
+        }
+        .nav-link::-webkit-details-marker { display: none; }
+        .nav-link:hover { color: var(--text); background: var(--surface-2); }
+        .nav-link.active { color: var(--accent); background: var(--accent-soft); }
+        .nav-end { margin-left: auto; }
+        .nav-count { font-size: .75rem; font-weight: 600; background: var(--surface-2); color: var(--muted); padding: 0 7px; border-radius: 999px; }
+        .nav-link.active .nav-count { background: var(--surface); color: var(--accent); }
+        .chevron { width: 10px; height: 10px; transition: transform .15s; }
+
+        /* Packages menu: a <details> element, so it opens without JavaScript */
+        .menu { position: relative; }
+        .menu[open] .chevron { transform: rotate(180deg); }
+        .menu-panel {
+            position: absolute; top: calc(100% + 10px); left: 0; width: 520px; z-index: 20;
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 8px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+        }
+        .menu-item { display: block; padding: 10px 12px; border-radius: 10px; color: var(--text); }
+        .menu-item:hover { background: var(--surface-2); color: var(--text); }
+        .menu-item.active { background: var(--accent-soft); }
+        .menu-item strong { display: block; font-size: .95rem; font-weight: 600; }
+        .menu-item.active strong { color: var(--accent); }
+        .menu-item span { display: block; color: var(--muted); font-size: .82rem; }
+        @media (max-width: 600px) {
+            .menu { position: static; }
+            .menu-panel { left: 16px; right: 16px; width: auto; top: 64px; grid-template-columns: 1fr; }
+        }
 
         /* Page */
         main { flex: 1; padding: 40px 0 56px; }
@@ -174,13 +201,31 @@
     <header class="site-header">
         <div class="container">
             <a href="/" class="brand"><span class="brand-mark">স</span> <span class="brand-name">Sanvalabs</span></a>
+            @php
+                $packages = collect(config('playground.packages'))
+                    ->map(fn ($package) => $package + ['active' => request()->is($package['path'], $package['path'].'/*')]);
+                $current = $packages->firstWhere('active', true);
+            @endphp
             <nav class="nav">
-                <a href="/" @class(['active' => request()->is('/')])>Home</a>
-                <a href="/bangla" @class(['active' => request()->is('bangla')])>Bangla Converter</a>
-                <a href="/phone" @class(['active' => request()->is('phone')])>Phone Validator</a>
-                <a href="/slug" @class(['active' => request()->is('slug', 'slug/*')])>Eloquent Slug</a>
-                <a href="/api-demo" @class(['active' => request()->is('api-demo')])>API Response</a>
-                <a href="/locations" @class(['active' => request()->is('locations')])>BD Locations</a>
+                <a href="/" @class(['nav-link', 'active' => request()->is('/')])>Home</a>
+
+                <details class="menu">
+                    <summary @class(['nav-link', 'active' => $current])>
+                        {{ $current['title'] ?? 'Packages' }}
+                        <span class="nav-count">{{ $packages->count() }}</span>
+                        <svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </summary>
+                    <div class="menu-panel">
+                        @foreach ($packages as $package)
+                            <a href="/{{ $package['path'] }}" @class(['menu-item', 'active' => $package['active']])>
+                                <strong>{{ $package['title'] }}</strong>
+                                <span>{{ $package['summary'] }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+                </details>
+
+                <a href="{{ config('playground.github') }}" class="nav-link nav-end" target="_blank" rel="noopener">GitHub</a>
             </nav>
         </div>
     </header>
@@ -195,12 +240,10 @@
         <div class="container">
             <span>Demo of <a href="https://sanvalabs.com/" class="brand-link" target="_blank" rel="noopener">Sanvalabs</a> Laravel packages</span>
             <nav>
-                <a href="https://github.com/EMNayon/bangla-converter">bangla-converter</a>
-                <a href="https://github.com/EMNayon/bd-phone-validator">bd-phone-validator</a>
-                <a href="https://github.com/EMNayon/eloquent-slug">eloquent-slug</a>
-                <a href="https://github.com/EMNayon/api-response">api-response</a>
-                <a href="https://github.com/EMNayon/bd-locations">bd-locations</a>
-                <a href="https://packagist.org/packages/sanvalabs/">Packagist</a>
+                @foreach (config('playground.packages') as $package)
+                    <a href="{{ config('playground.github') }}/{{ $package['name'] }}">{{ $package['name'] }}</a>
+                @endforeach
+                <a href="{{ config('playground.packagist') }}">Packagist</a>
             </nav>
         </div>
     </footer>
@@ -213,6 +256,18 @@
                 input.value = chip.dataset.fill;
                 input.focus();
             });
+        });
+
+        // Close the Packages menu on an outside click or Escape.
+        const menu = document.querySelector('.menu');
+        document.addEventListener('click', (event) => {
+            if (menu.open && ! menu.contains(event.target)) menu.open = false;
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && menu.open) {
+                menu.open = false;
+                menu.querySelector('summary').focus();
+            }
         });
     </script>
 </body>
