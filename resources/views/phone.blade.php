@@ -10,7 +10,7 @@
     </div>
 
     <div class="grid-2">
-        <form method="POST" action="/phone" class="card">
+        <form method="POST" action="{{ route('phone.check') }}" class="card">
             @csrf
 
             <div class="field">

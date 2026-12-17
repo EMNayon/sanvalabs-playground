@@ -24,7 +24,7 @@
             </dl>
 
             <p class="terminal push-bottom" style="margin-bottom: 16px">composer require sanvalabs/bangla-converter</p>
-            <a href="/bangla" class="btn btn-block">Open Bangla Converter →</a>
+            <a href="{{ route('bangla') }}" class="btn btn-block">Open Bangla Converter →</a>
         </section>
 
         <section class="card">
@@ -42,7 +42,7 @@
             </dl>
 
             <p class="terminal push-bottom" style="margin-bottom: 16px">composer require sanvalabs/bd-phone-validator</p>
-            <a href="/phone" class="btn btn-block">Open Phone Validator →</a>
+            <a href="{{ route('phone.show') }}" class="btn btn-block">Open Phone Validator →</a>
         </section>
 
         <section class="card">
@@ -60,13 +60,14 @@
             </dl>
 
             <p class="terminal push-bottom" style="margin-bottom: 16px">composer require sanvalabs/eloquent-slug</p>
-            <a href="/slug" class="btn btn-block">Open Eloquent Slug →</a>
+            <a href="{{ route('posts.index') }}" class="btn btn-block">Open Eloquent Slug →</a>
         </section>
 
         <section class="card">
             <span class="pill">sanvalabs/api-response</span>
             <h2>API Response</h2>
-            <p class="lead">One JSON shape for every API answer: success, pagination, validation errors and exceptions.</p>
+            <p class="lead">One JSON shape for every API answer: success, pagination, validation errors and exceptions.
+            </p>
 
             <pre class="code" style="margin-bottom: 20px">{
   <span class="k">"success"</span>: true,
@@ -76,13 +77,14 @@
 }</pre>
 
             <p class="terminal push-bottom" style="margin-bottom: 16px">composer require sanvalabs/api-response</p>
-            <a href="/api-demo" class="btn btn-block">Open API Response →</a>
+            <a href="{{ route('api-demo') }}" class="btn btn-block">Open API Response →</a>
         </section>
 
         <section class="card">
             <span class="pill">sanvalabs/bd-locations</span>
             <h2>BD Locations</h2>
-            <p class="lead">Every division, district and upazila of Bangladesh, with Bangla names, Eloquent models and dropdown routes.</p>
+            <p class="lead">Every division, district and upazila of Bangladesh, with Bangla names, Eloquent models and
+                dropdown routes.</p>
 
             <dl class="kv" style="margin-bottom: 20px">
                 <dt>Divisions</dt>
@@ -94,7 +96,25 @@
             </dl>
 
             <p class="terminal push-bottom" style="margin-bottom: 16px">composer require sanvalabs/bd-locations</p>
-            <a href="/locations" class="btn btn-block">Open BD Locations →</a>
+            <a href="{{ route('locations.index') }}" class="btn btn-block">Open BD Locations →</a>
+        </section>
+
+        <section class="card">
+            <span class="pill">sanvalabs/eloquent-image</span>
+            <h2>Eloquent Image</h2>
+            <p class="lead">One-line image uploads for models: resized, converted to WebP, location data removed, old
+                files deleted.</p>
+
+            <pre class="code" style="margin-bottom: 20px">class Photo extends Model
+{
+    <span class="k">use HasImage;</span>
+}
+
+$photo->uploadImage($file);
+$photo->image_url;</pre>
+
+            <p class="terminal push-bottom" style="margin-bottom: 16px">composer require sanvalabs/eloquent-image</p>
+            <a href="{{ route('photos.index') }}" class="btn btn-block">Open Eloquent Image →</a>
         </section>
     </div>
 @endsection

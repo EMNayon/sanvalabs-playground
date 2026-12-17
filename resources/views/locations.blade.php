@@ -70,14 +70,14 @@
             </div>
         </div>
 
-        <form method="GET" action="/locations" class="field">
+        <form method="GET" action="{{ route('locations.index') }}" class="field">
             <div class="input-row">
                 <input type="search" name="q" id="q" value="{{ $search }}" placeholder="Savar or সাভার" class="input bn" autocomplete="off">
                 <button type="submit" class="btn">Search</button>
             </div>
             <div class="chips">
                 @foreach (['Sadar', 'Savar', 'সাভার', 'Cox', 'নগর', 'Teknaf'] as $sample)
-                    <a href="/locations?q={{ urlencode($sample) }}#q" class="chip bn">{{ $sample }}</a>
+                    <a href="{{ route('locations.index', ['q' => $sample]) }}#q" class="chip bn">{{ $sample }}</a>
                 @endforeach
             </div>
         </form>
@@ -138,7 +138,8 @@
     </style>
 
     <script>
-        const prefix = '/bd-locations';
+        const prefix = @json(url(config('bd-locations.routes.prefix')));
+        const upazilaUrl = @json(route('locations.upazila', ['upazila' => '__id__']));
         const selects = {
             division: document.getElementById('division'),
             district: document.getElementById('district'),
@@ -187,7 +188,7 @@
         });
 
         selects.upazila.addEventListener('change', async () => {
-            showSelected(selects.upazila.value ? await getJson(`/locations/upazilas/${selects.upazila.value}`) : null);
+            showSelected(selects.upazila.value ? await getJson(upazilaUrl.replace('__id__', selects.upazila.value)) : null);
         });
 
         let current = null;

@@ -52,6 +52,12 @@ return [
             'summary' => 'Divisions, districts, upazilas',
             'path' => 'locations',
         ],
+        [
+            'name' => 'eloquent-image',
+            'title' => 'Eloquent Image',
+            'summary' => 'Image uploads for models',
+            'path' => 'image',
+        ],
     ],
 
 ];

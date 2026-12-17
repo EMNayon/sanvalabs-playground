@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="page-head">
-        <a href="/slug" class="hint">← All posts</a>
+        <a href="{{ route('posts.index') }}" class="hint">← All posts</a>
         <h1 class="bn" style="margin-top: 8px">{{ $post->title }}</h1>
         <p>Found with <code>Post::findBySlug('{{ $post->slug }}')</code></p>
     </div>
@@ -34,7 +34,7 @@
             </dl>
         </section>
 
-        <form method="POST" action="/slug/{{ rawurlencode($post->slug) }}" class="card">
+        <form method="POST" action="{{ route('posts.update', $post->slug) }}" class="card">
             @csrf
             @method('PUT')
 

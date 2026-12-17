@@ -10,7 +10,7 @@
     </div>
 
     <div class="grid-2">
-        <form method="POST" action="/slug" class="card">
+        <form method="POST" action="{{ route('posts.store') }}" class="card">
             @csrf
 
             <div class="field">
@@ -84,7 +84,7 @@ Post::findBySlug('hello-world');</pre>
                 <p class="lead" style="margin: 0">Newest first. Click a slug to open the post with <code>findBySlug()</code>.</p>
             </div>
             @if ($posts->isNotEmpty())
-                <form method="POST" action="/slug" onsubmit="return confirm('Delete all posts?')">
+                <form method="POST" action="{{ route('posts.destroy-all') }}" onsubmit="return confirm('Delete all posts?')">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-ghost">Clear all</button>
@@ -102,7 +102,7 @@ Post::findBySlug('hello-world');</pre>
                         <tr @class(['highlight' => session('created') === $post->id])>
                             <td class="mono hint">{{ $post->id }}</td>
                             <td class="bn">{{ $post->title }}</td>
-                            <td><a href="/slug/{{ rawurlencode($post->slug) }}" class="mono bn">{{ $post->slug }}</a></td>
+                            <td><a href="{{ route('posts.show', $post->slug) }}" class="mono bn">{{ $post->slug }}</a></td>
                         </tr>
                     @endforeach
                 </table>

@@ -13,6 +13,7 @@
         "sanvalabs/bangla-converter": "^1.0",
         "sanvalabs/bd-locations": "^1.0",
         "sanvalabs/bd-phone-validator": "^1.0",
+        "sanvalabs/eloquent-image": "^1.0",
         "sanvalabs/eloquent-slug": "^1.0"
     },
     "require-dev": {
@@ -48,6 +49,10 @@
         "dev": [
             "Composer\\Config::disableProcessTimeout",
             "@php artisan dev"
+        ],
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "cd public && php -d upload_max_filesize=20M -d post_max_size=25M -S 127.0.0.1:${PORT:-8000} ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
         ],
         "test": [
             "@php artisan config:clear --ansi @no_additional_args",

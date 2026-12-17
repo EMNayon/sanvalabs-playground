@@ -9,7 +9,7 @@
         <p>Type a number or pick a date. English and Bangla digits both work as input.</p>
     </div>
 
-    <form method="GET" action="/bangla">
+    <form method="GET" action="{{ route('bangla') }}">
         <section class="card">
             <h2>Number</h2>
             <p class="lead"><code>BanglaNumber::convert()</code> and <code>BanglaNumber::toWords()</code></p>
